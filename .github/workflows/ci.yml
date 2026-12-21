@@ -36,3 +36,53 @@ jobs:
               run: composer install
             - name: PHPUnit check
               run: ./vendor/bin/phpunit --coverage-text
+
+    dependency-matrix:
+        name: PHP ${{ matrix.php }} / Laravel ${{ matrix.laravel }} / ${{ matrix.dependencies }}
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - {php: '8.2', laravel: '^10.0', dependencies: highest}
+                    - {php: '8.2', laravel: '^11.0', dependencies: highest}
+                    - {php: '8.2', laravel: '^12.0', dependencies: lowest}
+                    - {php: '8.5', laravel: '^12.0', dependencies: highest}
+                    - {php: '8.3', laravel: '^13.0', dependencies: lowest}
+                    - {php: '8.3', laravel: '^13.0', dependencies: highest}
+                    - {php: '8.4', laravel: '^13.0', dependencies: lowest}
+                    - {php: '8.4', laravel: '^13.0', dependencies: highest}
+                    - {php: '8.5', laravel: '^13.0', dependencies: lowest}
+                    - {php: '8.5', laravel: '^13.0', dependencies: highest}
+                    - {php: '8.6', laravel: '^13.0', dependencies: lowest}
+                    - {php: '8.6', laravel: '^13.0', dependencies: highest}
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+            - name: Setup PHP environment
+              uses: shivammathur/setup-php@v2
+              with:
+                  php-version: ${{ matrix.php }}
+                  coverage: none
+            - name: Validate Composer configuration
+              run: composer validate --strict
+            - name: Resolve dependencies
+              env:
+                  LARAVEL: ${{ matrix.laravel }}
+                  DEPENDENCIES: ${{ matrix.dependencies }}
+              run: |
+                  if [ "$DEPENDENCIES" = "lowest" ]; then
+                    composer update --with "laravel/framework:$LARAVEL" --prefer-lowest --prefer-stable --no-interaction
+                  else
+                    composer update --with "laravel/framework:$LARAVEL" --prefer-stable --no-interaction
+                  fi
+            - name: Verify resolved dependencies
+              run: |
+                  composer show laravel/framework
+                  composer show guzzlehttp/guzzle
+                  composer check-platform-reqs
+            - name: Audit production dependencies
+              run: composer audit --locked --no-dev
+            - name: Audit all dependencies
+              run: composer audit --locked
+            - name: PHPUnit check
+              run: ./vendor/bin/phpunit
