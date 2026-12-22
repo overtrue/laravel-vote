@@ -7,6 +7,23 @@ Laravel Vote
 
 [![Sponsor me](https://github.com/overtrue/overtrue/blob/master/sponsor-me-button-s.svg?raw=true)](https://github.com/sponsors/overtrue)
 
+## Requirements
+
+- PHP `^8.2`
+- Laravel `^12.0` or `^13.0`
+
+## Upgrade
+
+### 5.0.0
+
+**Breaking changes**
+
+- **Dropped Laravel 10 and Laravel 11 support.** Use [4.x](https://github.com/overtrue/laravel-vote/releases/tag/4.0.0) if you are still on those versions.
+- Minimum supported Laravel releases are now 12 and 13 only; PHP remains `^8.2`.
+
+**Security**
+
+- Declares a Composer `conflict` on Guzzle releases affected by [GHSA-jxpx-53gf-mvvw](https://github.com/guzzle/guzzle/security/advisories/GHSA-jxpx-53gf-mvvw). Composer will refuse installs that resolve to vulnerable Guzzle versions. Ensure your application uses Guzzle `>=7.19.1` or `>=8.8.1` (as applicable).
 
 ## Installing
 
