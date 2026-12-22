@@ -43,9 +43,8 @@ jobs:
             fail-fast: false
             matrix:
                 include:
-                    - {php: '8.2', laravel: '^10.0', dependencies: highest}
-                    - {php: '8.2', laravel: '^11.0', dependencies: highest}
                     - {php: '8.2', laravel: '^12.0', dependencies: lowest}
+                    - {php: '8.2', laravel: '^12.0', dependencies: highest}
                     - {php: '8.5', laravel: '^12.0', dependencies: highest}
                     - {php: '8.3', laravel: '^13.0', dependencies: lowest}
                     - {php: '8.3', laravel: '^13.0', dependencies: highest}
