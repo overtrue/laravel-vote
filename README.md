@@ -9,8 +9,10 @@ Laravel Vote
 
 ## Requirements
 
-- PHP `^8.2`
-- Laravel `^12.0` or `^13.0`
+- PHP `^8.2` (Laravel 12), or PHP `^8.3` (Laravel 13).
+- Laravel `^12.0` or `^13.0`. Since package version 5.0.1, Composer excludes Laravel 12 releases below 12.77.0 and Laravel 13 releases below 13.46.0 for security reasons.
+
+PHP 8.2 reaches the end of upstream security support on December 31, 2026. Existing PHP 8.2 / Laravel 12 installations remain within the package's declared compatibility range, but should upgrade to a PHP version still receiving security updates. For new applications, prefer Laravel 13 on a supported PHP version. See the [PHP support schedule](https://www.php.net/supported-versions.php) and [Laravel support policy](https://laravel.com/docs/13.x/releases#support-policy). This recommendation does not change Composer requirements.
 
 ## Upgrade
 
